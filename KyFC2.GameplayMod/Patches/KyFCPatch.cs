@@ -3,6 +3,8 @@ using Il2Cpp;
 using KyFC2.GameplayMod.Mods;
 
 namespace KyFC2.GameplayMod.Patches;
+
+[HarmonyPatch(typeof(KYFC))]
 internal class KyFCPatch
 {
     internal static bool Prepare()
@@ -18,14 +20,14 @@ internal class KyFCPatch
         }
         catch (Exception)
         {
-            GameplayMod.Log.Warning($"{nameof(KyFCPatch)} not applied due exeption");
+            Core.Log.Warning($"{nameof(KyFCPatch)} not applied due exeption");
             return false;
         }
     }
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(KYFC), nameof(KYFC.DamageArousalEnemy))]
+    [HarmonyPatch(nameof(KYFC.DamageArousalEnemy))]
     static bool KYFCDamageArousalEnemyPrefix(KYFC __instance, bool __runOriginal, ref int __0)
     {
         __0 = SexDamageMod.ArousalFatigueCheck(__instance, __0, false);
@@ -41,7 +43,7 @@ internal class KyFCPatch
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(KYFC), nameof(KYFC.DamageArousalPlayer))]
+    [HarmonyPatch(nameof(KYFC.DamageArousalPlayer))]
     static bool KYFCDamageArousalPlayerPrefix(KYFC __instance, bool __runOriginal, ref int __0)
     {
         __0 = SexDamageMod.ArousalFatigueCheck(__instance, __0, true);

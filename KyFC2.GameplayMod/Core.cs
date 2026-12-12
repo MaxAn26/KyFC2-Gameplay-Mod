@@ -1,17 +1,16 @@
 using BaseMod.Core;
 using KyFC2.GameplayMod;
 using KyFC2.GameplayMod.Mods;
-using KyFC2.GameplayMod.Patches;
 using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-[assembly: MelonInfo(typeof(GameplayMod), ModInfo.MOD_NAME, ModInfo.MOD_VERSION, ModInfo.MOD_DEVELOPER, ModInfo.MOD_URL)]
+[assembly: MelonInfo(typeof(Core), ModInfo.MOD_NAME, ModInfo.MOD_VERSION, ModInfo.MOD_DEVELOPER, ModInfo.MOD_URL)]
 [assembly: MelonGame(ModInfo.GAME_DEVELOPER, ModInfo.GAME_NAME)]
 
 namespace KyFC2.GameplayMod;
-public class GameplayMod : MelonMod
+public class Core : MelonMod
 {
     internal static MelonLogger.Instance Log;
     internal static ModConfig ModConfig;
@@ -22,7 +21,7 @@ public class GameplayMod : MelonMod
 
     public override void OnInitializeMelon()
     {
-        // GameplayMod startup logic
+        // Core startup logic
         Log = LoggerInstance;
         ConfigPath = MelonEnvironment.UserDataDirectory;
         PluginAssets = Path.Combine(ConfigPath, ModInfo.MOD_GUID, "Assets");
@@ -38,11 +37,7 @@ public class GameplayMod : MelonMod
         SexDamageMod.Load(ModConfig);
         SexMoveChoiceMod.Load(ModConfig);
 
-        HarmonyInstance.PatchAll(typeof(CharacterSexPatch));
-        HarmonyInstance.PatchAll(typeof(KyFCPatch));
-        HarmonyInstance.PatchAll(typeof(SexSystemPatch));
-        HarmonyInstance.PatchAll(typeof(WardrobePatch));
-
+        HarmonyInstance.PatchAll();
 
         SceneManager.sceneLoaded += (UnityAction<Scene, LoadSceneMode>)OnSceneLoaded;
         Log.Msg($"Mod {ModInfo.MOD_GUID} is loaded!");

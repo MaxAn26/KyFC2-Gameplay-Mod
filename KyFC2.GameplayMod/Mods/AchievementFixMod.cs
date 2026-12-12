@@ -24,7 +24,7 @@ internal class AchievementFixMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -55,18 +55,18 @@ internal class AchievementFixMod
             if (achievement.isProgressBased)
             {
                 int previous = achievement.currentValue;
-                GameplayMod.Log.Msg($"Change value for achievement '{achievement.title}'. {previous} -> {previous + amount}");
+                Core.Log.Msg($"Change value for achievement '{achievement.title}'. {previous} -> {previous + amount}");
                 achievement.currentValue = Mathf.Min(achievement.currentValue + amount, achievement.targetValue);
 
                 if (previous < achievement.targetValue && achievement.currentValue >= achievement.targetValue)
                 {
-                    GameplayMod.Log.Msg($"Unlock achievement '{achievement.title}'");
+                    Core.Log.Msg($"Unlock achievement '{achievement.title}'");
                     achievementManager.UnlockAchievement(achievement);
                 }
             }
             else
             {
-                GameplayMod.Log.Msg($"Unlock achievement '{achievement.title}'");
+                Core.Log.Msg($"Unlock achievement '{achievement.title}'");
                 achievementManager.UnlockAchievement(achievement);
             }
         });

@@ -4,10 +4,12 @@ using Il2Cpp;
 using Il2CppInterop.Runtime.Injection;
 using KyFC2.GameplayMod.Models;
 using KyFC2.GameplayMod.Mods;
-
+using MelonLoader;
 using UnityEngine;
 
 namespace KyFC2.GameplayMod.Components;
+
+[RegisterTypeInIl2Cpp]
 internal class KyFCCharacterModComponent : MonoBehaviour, IInitializeComponent
 {
     internal CharacterSex CharacterSex;
@@ -45,7 +47,7 @@ internal class KyFCCharacterModComponent : MonoBehaviour, IInitializeComponent
 
             if (gameObject.TryGetComponentWithCast(out CharacterSex characterSex))
             {
-                GameplayMod.Log.Msg("Register class for character");
+                Core.Log.Msg("Register class for character");
                 CharacterSex = characterSex;
                 UseStrapOn = CharacterSex.Dick.sharedMesh.name.Contains("Strap");
             }
@@ -97,7 +99,7 @@ internal class KyFCCharacterModComponent : MonoBehaviour, IInitializeComponent
         }
         catch (Exception e)
         {
-            GameplayMod.Log.Error(e);
+            Core.Log.Error(e);
             Destroy(this);
         }
     }
@@ -137,7 +139,7 @@ internal class KyFCCharacterModComponent : MonoBehaviour, IInitializeComponent
         }
         catch (Exception e)
         {
-            GameplayMod.Log.Error(e);
+            Core.Log.Error(e);
         }
     }
 

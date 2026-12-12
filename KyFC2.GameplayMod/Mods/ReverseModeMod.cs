@@ -31,7 +31,7 @@ internal class ReverseModeMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -52,12 +52,12 @@ internal class ReverseModeMod
             if (AlwaysAtSameRoles.Value && sexSystem.CasterActive == sexSystem.TargetActive || RandomUtils.Chance(Chance.Value))
             {
                 SexSystem.ReverseMode = !SexSystem.ReverseMode;
-                GameplayMod.Log.Msg("Reverse mod activated");
+                Core.Log.Msg("Reverse mod activated");
             }
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return;
         }
     }

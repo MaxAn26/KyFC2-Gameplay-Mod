@@ -5,6 +5,8 @@ using KyFC2.GameplayMod.Components;
 using KyFC2.GameplayMod.Mods;
 
 namespace KyFC2.GameplayMod.Patches;
+
+[HarmonyPatch(typeof(CharacterSex))]
 internal class CharacterSexPatch
 {
     internal static bool Prepare()
@@ -20,13 +22,13 @@ internal class CharacterSexPatch
         }
         catch (Exception)
         {
-            GameplayMod.Log.Warning($"{nameof(CharacterSexPatch)} not applied due exeption");
+            Core.Log.Warning($"{nameof(CharacterSexPatch)} not applied due exeption");
             return false;
         }
     }
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(CharacterSex), nameof(CharacterSex.Start))]
+    [HarmonyPatch(nameof(CharacterSex.Start))]
     static void CharacterSexStartPostfix(CharacterSex __instance) => __instance.AddModComponent<KyFCCharacterModComponent>();
 }

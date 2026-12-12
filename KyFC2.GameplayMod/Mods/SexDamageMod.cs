@@ -37,7 +37,7 @@ internal class SexDamageMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -83,12 +83,12 @@ internal class SexDamageMod
             }
 
             float newArousal = arousalDamage * rate;
-            GameplayMod.Log.Msg($"{characterModComponent.CharacterSex.CharacterSO.CharacterName}: Arousal fatigue damage: {arousalDamage} -> {newArousal}");
+            Core.Log.Msg($"{characterModComponent.CharacterSex.CharacterSO.CharacterName}: Arousal fatigue damage: {arousalDamage} -> {newArousal}");
             return Mathf.Max(1, Mathf.RoundToInt(newArousal));
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return arousalDamage;
         }
     }
@@ -122,7 +122,7 @@ internal class SexDamageMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return defaultMoans;
         }
     }
@@ -160,12 +160,12 @@ internal class SexDamageMod
 
             float newArousal = arousalDamage * rate;
             KCharacter character = isPlayer ? kyfc.PlayerCharacterSO : kyfc.EnemyCharacterSO;
-            GameplayMod.Log.Msg($"{character.CharacterName}: Arousal starter damage: {arousalDamage} -> {newArousal}");
+            Core.Log.Msg($"{character.CharacterName}: Arousal starter damage: {arousalDamage} -> {newArousal}");
             return Mathf.Max(1, Mathf.RoundToInt(newArousal));
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return arousalDamage;
         }
     }

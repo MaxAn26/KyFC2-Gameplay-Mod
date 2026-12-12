@@ -3,6 +3,8 @@ using Il2Cpp;
 using KyFC2.GameplayMod.Mods;
 
 namespace KyFC2.GameplayMod.Patches;
+
+[HarmonyPatch(typeof(SexSystem))]
 internal class SexSystemPatch
 {
     internal static bool Prepare()
@@ -18,14 +20,14 @@ internal class SexSystemPatch
         }
         catch (Exception)
         {
-            GameplayMod.Log.Warning($"{nameof(SexSystemPatch)} not applied due exeption");
+            Core.Log.Warning($"{nameof(SexSystemPatch)} not applied due exeption");
             return false;
         }
     }
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.Setup))]
+    [HarmonyPatch(nameof(SexSystem.Setup))]
     static void SexSystemSetupPostfix(SexSystem __instance)
     {
         if (__instance.IsThreesome)
@@ -36,7 +38,7 @@ internal class SexSystemPatch
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.SetHeavyBondageAnimation))]
+    [HarmonyPatch(nameof(SexSystem.SetHeavyBondageAnimation))]
     static bool SexSystemSetHeavyBondageAnimationPrefix(SexSystem __instance, bool __runOriginal)
     {
         SexMoveChoiceMod.SetSexID(__instance);
@@ -51,7 +53,7 @@ internal class SexSystemPatch
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.SetSexAnimation))]
+    [HarmonyPatch(nameof(SexSystem.SetSexAnimation))]
     static bool SexSystemSetSexAnimationPrefix(SexSystem __instance, bool __runOriginal)
     {
         SexMoveChoiceMod.SetSexID(__instance);
@@ -66,12 +68,12 @@ internal class SexSystemPatch
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.SetSexAnimation))]
+    [HarmonyPatch(nameof(SexSystem.SetSexAnimation))]
     static void SexSystemSetSexAnimationPostfix(SexSystem __instance) => ReverseModeMod.Apply(__instance);
 
     [HarmonyPrefix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.SetThreesomeAnimation))]
+    [HarmonyPatch(nameof(SexSystem.SetThreesomeAnimation))]
     static bool SexSystemSetThreesomeAnimationPrefix(SexSystem __instance, bool __runOriginal)
     {
         SexMoveChoiceMod.SetSexID(__instance);
@@ -86,11 +88,11 @@ internal class SexSystemPatch
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.SetThreesomeAnimation))]
+    [HarmonyPatch(nameof(SexSystem.SetThreesomeAnimation))]
     static void SexSystemSetThreesomeAnimationPostfix(SexSystem __instance) => ReverseModeMod.Apply(__instance);
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(SexSystem), nameof(SexSystem.Start))]
+    [HarmonyPatch(nameof(SexSystem.Start))]
     static void SexSystemStartPostfix(SexSystem __instance) => GameFixesMod.RequiredUndressFix(__instance.kyfc);
 }

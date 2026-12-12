@@ -55,7 +55,7 @@ internal class SexMoveChoiceMod
 
             if (PersonalityToSexTags.Value)
             {
-                if (JsonUtils.TryDeserialize(GameplayMod.PluginResources, "PersonalityToSexTags.json", out List<PersonalityToSexTag> personalityToSexTags))
+                if (JsonUtils.TryDeserialize(Core.PluginResources, "PersonalityToSexTags.json", out List<PersonalityToSexTag> personalityToSexTags))
                 {
                     PersonalityToSexTagModels.Clear();
                     PersonalityToSexTagModels.AddRange(personalityToSexTags);
@@ -64,7 +64,7 @@ internal class SexMoveChoiceMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -78,7 +78,7 @@ internal class SexMoveChoiceMod
             }
 
             bool fromFile = false;
-            if (JsonUtils.TryDeserialize(GameplayMod.PluginResources, "SexMoves.json", out List<SexMoveExtended> extendedSexMoves))
+            if (JsonUtils.TryDeserialize(Core.PluginResources, "SexMoves.json", out List<SexMoveExtended> extendedSexMoves))
             {
                 fromFile = true;
             }
@@ -87,14 +87,14 @@ internal class SexMoveChoiceMod
             {
                 List<SexMoveExtended> poses = GetGameSexMoves();
                 poses.Sort();
-                if (JsonUtils.TrySerialize(GameplayMod.PluginResources, "SexMoves.json", poses))
+                if (JsonUtils.TrySerialize(Core.PluginResources, "SexMoves.json", poses))
                 {
                     extendedSexMoves = poses;
-                    GameplayMod.Log.Msg($"SexMoves.json was created in {GameplayMod.PluginResources}");
+                    Core.Log.Msg($"SexMoves.json was created in {Core.PluginResources}");
                 }
                 else
                 {
-                    GameplayMod.Log.Msg($"SexMoves.json was not created");
+                    Core.Log.Msg($"SexMoves.json was not created");
                 }
             }
 
@@ -108,7 +108,7 @@ internal class SexMoveChoiceMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -125,7 +125,7 @@ internal class SexMoveChoiceMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex);
+            Core.Log.Error(ex);
             return null;
         }
     }
@@ -136,44 +136,44 @@ internal class SexMoveChoiceMod
         {
             if (!Enabled.Value || SceneManager.GetActiveScene().buildIndex != 1)
             {
-                GameplayMod.Log.Msg("Exit due execute condition");
+                Core.Log.Msg("Exit due execute condition");
                 return;
             }
 
             if (sexSystem is null)
             {
-                GameplayMod.Log.Msg("Exit due SexSystem is NULL");
+                Core.Log.Msg("Exit due SexSystem is NULL");
                 return;
             }
 
             if (IgnoreForSignaturePosition.Value && (sexSystem.kyfc.SexIsEnemySignature || sexSystem.kyfc.SexIsPlayerSignature))
             {
-                GameplayMod.Log.Msg("Exit due Ignoring for Signature positions");
+                Core.Log.Msg("Exit due Ignoring for Signature positions");
                 return;
             }
 
             if (IgnorePlayerPositions.Value && sexSystem.Caster.TryGetComponentWithCast(out CharacterSex characterSex) && characterSex.IsPlayer)
             {
-                GameplayMod.Log.Msg("Exit due Ignoring for player character");
+                Core.Log.Msg("Exit due Ignoring for player character");
                 return;
             }
 
             if (SexMoves.Count == 0)
             {
-                GameplayMod.Log.Msg("Exit due EMPTY SexPositions");
+                Core.Log.Msg("Exit due EMPTY SexPositions");
                 return;
             }
 
             SexMoveExtended move = GetSexMove(sexSystem);
             if (move is null)
             {
-                GameplayMod.Log.Msg("Exit due SexMove is null");
+                Core.Log.Msg("Exit due SexMove is null");
                 return;
             }
 
             if (move.StraponNotAllowed)
             {
-                GameplayMod.Log.Msg("Unset strapon for characters");
+                Core.Log.Msg("Unset strapon for characters");
                 if (sexSystem.CasterActive && sexSystem.Caster.GetComponentWithCast<KyFCCharacterModComponent>()?.UseStrapOn == true)
                 {
                     sexSystem.CasterActive = sexSystem.CasterMale;
@@ -193,25 +193,25 @@ internal class SexMoveChoiceMod
                 }
             }
 
-            GameplayMod.Log.Msg($"Set SexMove: ID: {SexSystem.SexID} -> {move.ID} ({sexSystem.SexType} -> {move.Type}) Name: '{move.Name}'");
+            Core.Log.Msg($"Set SexMove: ID: {SexSystem.SexID} -> {move.ID} ({sexSystem.SexType} -> {move.Type}) Name: '{move.Name}'");
             sexSystem.SexType = move.Type;
             SexSystem.SexID = move.ID;
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex);
+            Core.Log.Error(ex);
         }
     }
 
     private static List<SexMoveExtended> GetGameSexMoves()
     {
-        GameplayMod.Log.Msg("Get SexMoves from game...");
+        Core.Log.Msg("Get SexMoves from game...");
         List<SexMoveExtended> poses = [];
 
         var mainScript = GameObject.Find("MainScript");
         if (mainScript is not null && mainScript.TryGetComponentWithCast(out GameSetup gameSetup) && gameSetup.charlist is not null && gameSetup.charlist.Sexmoves.Count > 0)
         {
-            GameplayMod.Log.Msg("Get SexMoves from GameSetup");
+            Core.Log.Msg("Get SexMoves from GameSetup");
             foreach (SexMove sexMove in gameSetup.charlist.Sexmoves)
             {
                 if (gameSetup.charlist.AvailableSexMoves.Contains(sexMove.ID))
@@ -224,11 +224,11 @@ internal class SexMoveChoiceMod
                 }
             }
 
-            GameplayMod.Log.Msg($"Add {poses.Count} poses");
+            Core.Log.Msg($"Add {poses.Count} poses");
         }
         else
         {
-            GameplayMod.Log.Msg("Try find SexMoves in Resources");
+            Core.Log.Msg("Try find SexMoves in Resources");
             Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppReferenceArray<UnityEngine.Object> sexMoveObj = Resources.FindObjectsOfTypeAll(Il2CppType.From(typeof(SexMove)));
             foreach (UnityEngine.Object moveObj in sexMoveObj)
             {
@@ -242,7 +242,7 @@ internal class SexMoveChoiceMod
                     }
                 }
             }
-            GameplayMod.Log.Msg($"Add {poses.Count}/{sexMoveObj.Count}");
+            Core.Log.Msg($"Add {poses.Count}/{sexMoveObj.Count}");
         }
 
         poses.Sort();
@@ -336,7 +336,7 @@ internal class SexMoveChoiceMod
             sexMoves.Add(sexMove);
         }
 
-        GameplayMod.Log.Msg($"Result positions: {sexMoves.Count}");
+        Core.Log.Msg($"Result positions: {sexMoves.Count}");
 
         return sexMoves;
     }
@@ -344,7 +344,7 @@ internal class SexMoveChoiceMod
     private static SexMoveExtended GetSexMove(SexSystem sexSystem)
     {
         int? sexType = SexMoves.FirstOrDefault(m => m.ID == SexSystem.SexID)?.Type;
-        GameplayMod.Log.Msg($"Origin Sex: ID: {SexSystem.SexID}, Type: {sexType}");
+        Core.Log.Msg($"Origin Sex: ID: {SexSystem.SexID}, Type: {sexType}");
         bool isSignature = sexSystem.kyfc.SexIsEnemySignature || sexSystem.kyfc.SexIsPlayerSignature;
         bool isCollared = sexSystem.Target?.GetComponentWithCast<KyFCCharacterModComponent>()?.IsCollared() == true;
 

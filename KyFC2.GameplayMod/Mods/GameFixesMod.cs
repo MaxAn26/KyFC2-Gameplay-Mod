@@ -30,7 +30,7 @@ internal class GameFixesMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -111,7 +111,7 @@ internal class GameFixesMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return;
         }
     }
@@ -136,7 +136,7 @@ internal class GameFixesMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return;
         }
     }

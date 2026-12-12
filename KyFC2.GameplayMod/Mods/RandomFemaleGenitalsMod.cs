@@ -33,7 +33,7 @@ internal class RandomFemaleGenitalsMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
         }
     }
 
@@ -55,7 +55,7 @@ internal class RandomFemaleGenitalsMod
             {
                 if (RandomUtils.Chance(ChanceForFuta.Value))
                 {
-                    GameplayMod.Log.Msg($"{wardrobe.CharacterSO.CharacterName} will use a dick");
+                    Core.Log.Msg($"{wardrobe.CharacterSO.CharacterName} will use a dick");
 
                     wardrobe.SkinDick.sharedMesh = RandomUtils.Chance(ChanceForFullFuta.Value) ? wardrobe.DickMesh : wardrobe.DickHalfMesh;
                     Material material = UnityEngine.Object.Instantiate(wardrobe.DickMatF);
@@ -65,7 +65,7 @@ internal class RandomFemaleGenitalsMod
                 }
                 else
                 {
-                    GameplayMod.Log.Msg($"{wardrobe.CharacterSO.CharacterName} will use strapon");
+                    Core.Log.Msg($"{wardrobe.CharacterSO.CharacterName} will use strapon");
 
                     wardrobe.SkinDick.sharedMesh = wardrobe.StrapMesh;
                     Material material = UnityEngine.Object.Instantiate(wardrobe.StrapMat);
@@ -77,7 +77,7 @@ internal class RandomFemaleGenitalsMod
         }
         catch (Exception ex)
         {
-            GameplayMod.Log.Error(ex.Message);
+            Core.Log.Error(ex.Message);
             return;
         }
     }

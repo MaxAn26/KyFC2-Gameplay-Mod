@@ -3,6 +3,8 @@ using Il2Cpp;
 using KyFC2.GameplayMod.Mods;
 
 namespace KyFC2.GameplayMod.Patches;
+
+[HarmonyPatch(typeof(Wardrobe2))]
 internal class WardrobePatch
 {
     internal static bool Prepare()
@@ -18,13 +20,13 @@ internal class WardrobePatch
         }
         catch (Exception)
         {
-            GameplayMod.Log.Warning($"{nameof(WardrobePatch)} not applied due exeption");
+            Core.Log.Warning($"{nameof(WardrobePatch)} not applied due exeption");
             return false;
         }
     }
 
     [HarmonyPostfix]
     [HarmonyWrapSafe]
-    [HarmonyPatch(typeof(Wardrobe2), nameof(Wardrobe2.LoadStuff))]
+    [HarmonyPatch(nameof(Wardrobe2.LoadStuff))]
     static void Wardrobe2LoadStuffPostfix(Wardrobe2 __instance) => RandomFemaleGenitalsMod.Apply(__instance);
 }
